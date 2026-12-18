@@ -9,6 +9,7 @@
 <style>
 :root{--ink:#111;--soft:#666;--line:#e3e3e3;--bg:#fff;--alt:#f6f6f6;--acc:#ff2e8a}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
 a{color:var(--acc)}
 .wrap{max-width:860px;margin:auto;padding:0 20px}
@@ -47,6 +48,7 @@ label.f{display:block;font-weight:700;font-size:15px}
 label.f small{display:block;font-weight:400;color:var(--soft)}
 input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ccc;border-radius:6px;font:16px Inter,sans-serif;background:#fff;color:var(--ink)}
 textarea{min-height:100px;resize:vertical}
+input[type=file]{padding:10px;background:var(--alt)}
 input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
 .chk input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--acc)}
@@ -59,7 +61,7 @@ footer{padding:30px 0;color:var(--soft);font-size:14px;text-align:center}
 </head>
 <body>
 <header><div class="wrap"><div class="logo">P<span>!</span>XLE</div>
-<nav><a href="#labels">Labels</a><a href="#how">How to apply</a><a href="#terms">Terms</a><a href="#apply">Apply</a></nav></div></header>
+<nav><a href="#labels">Labels</a><a href="#how">How to apply</a><a href="#record">Record</a><a href="#terms">Terms</a><a href="#apply">Apply</a></nav></div></header>
 
 <div class="hero"><div class="wrap">
 <h1>P!XLE Global Audition 2027</h1>
@@ -141,8 +143,10 @@ footer{padding:30px 0;color:var(--soft);font-size:14px;text-align:center}
 <label class="f">Contact email *<small>A parent's email is best</small><input type="email" name="email" required></label>
 </div>
 <label class="f">Singing video link *<small>YouTube (Unlisted) or Google Drive link</small><input type="url" name="singing_video" required placeholder="https://"></label>
+<label class="f">📷 Or choose your singing video from Photos<small>Optional</small><input type="file" name="singing_file" accept="video/*,audio/*"></label>
 <label class="f">Song you sang<input name="singing_song" maxlength="80"></label>
 <label class="f">Dance video link *<small>YouTube (Unlisted) or Google Drive link</small><input type="url" name="dance_video" required placeholder="https://"></label>
+<label class="f">📷 Or choose your dance video from Photos<small>Optional</small><input type="file" name="dance_file" accept="video/*"></label>
 <label class="f">Song you danced to<input name="dance_song" maxlength="80"></label>
 <label class="f">Tell us about yourself<small>Why do you want to join P!XLE? (No address or school name)</small><textarea name="about" maxlength="600"></textarea></label>
 <label class="chk"><input type="checkbox" name="age_confirm" value="Yes" required> I am 12 to 18 years old. *</label>
@@ -165,7 +169,13 @@ form.addEventListener('submit',async e=>{
   const data=new FormData(form);
   data.append('_subject','New P!XLE audition: '+data.get('stage_name')+' ('+data.get('label')+')');
   try{
-    const r=await fetch('https://formspree.io/f/xzegavrw',{method:'POST',body:data,headers:{Accept:'application/json'}});
+    const send=d=>fetch('https://formspree.io/f/xzegavrw',{method:'POST',body:d,headers:{Accept:'application/json'}});
+    let r=await send(data);
+    if(!r.ok&&[...data.values()].some(x=>x instanceof File&&x.size)){
+      const d2=new FormData();for(const [k,x] of data)if(!(x instanceof File))d2.append(k,x);
+      d2.append('note','Video files could not be attached, please use the links.');
+      r=await send(d2);
+    }
     if(r.ok){form.reset();msg.className='ok';msg.textContent='Thank you! Your application was sent to P!XLE. We will contact you by email if you are chosen.'}
     else{msg.className='err';msg.textContent='Something went wrong. Please check your answers and try again.'}
   }catch(err){msg.className='err';msg.textContent='Could not send. Please check your internet and try again.'}
