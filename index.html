@@ -31,6 +31,7 @@ h2{font-size:28px;margin:0 0 8px;font-weight:900}
 .labels p{margin:0;color:var(--soft);font-size:15px}
 .notice{background:var(--alt);border-left:4px solid var(--acc);padding:16px 18px;border-radius:4px;margin:20px 0}
 ol.how{padding-left:20px}ol.how li{margin:8px 0}
+h3{font-size:19px;margin:22px 0 4px}
 .terms{border:1px solid var(--line);border-radius:8px;padding:6px 20px;max-height:300px;overflow:auto;font-size:15px}
 .terms li{margin:8px 0}
 form{display:grid;gap:18px}
@@ -40,108 +41,4 @@ label.f small{display:block;font-weight:400;color:var(--soft)}
 input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ccc;border-radius:6px;font:16px Inter,sans-serif;background:#fff;color:var(--ink)}
 textarea{min-height:100px;resize:vertical}
 input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
-.chk input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--acc)}
-#msg{padding:16px;border-radius:6px;display:none;font-weight:500}
-#msg.ok{display:block;background:#e9f8ee;color:#145a2c}
-#msg.err{display:block;background:#fdecec;color:#8a1c1c}
-footer{padding:30px 0;color:var(--soft);font-size:14px;text-align:center}
-@media(max-width:640px){.labels,.two{grid-template-columns:1fr}nav{display:none}}
-</style>
-</head>
-<body>
-<header><div class="wrap"><div class="logo">P<span>!</span>XLE</div>
-<nav><a href="#labels">Labels</a><a href="#how">How to apply</a><a href="#terms">Terms</a><a href="#apply">Apply</a></nav></div></header>
-
-<div class="hero"><div class="wrap">
-<h1>P!XLE Global Audition 2027</h1>
-<p>P!XLE Entertainment is looking for new trainees for our three labels. Send us your dance audition and start your journey as a VTuber K-pop idol.</p>
-<a class="btn" href="#apply">Apply now</a>
-</div></div>
-
-<section id="labels"><div class="wrap">
-<h2>Our labels</h2>
-<p class="sub">Choose the label you want to audition for.</p>
-<div class="labels">
-<div style="--c:#e8264f"><b>Zalpha Pop</b><p>Bold, powerful and girl crush performances.</p></div>
-<div style="--c:#0fa3bb"><b>New Gen</b><p>Fresh, trendy and full of energy.</p></div>
-<div style="--c:#ff7fbf"><b>Cutie</b><p>Sweet, bright and cute concepts.</p></div>
-</div>
-<div class="notice"><b>P!XLE idols are VTuber K-pop idols.</b> You audition with your real dancing, but you debut as a virtual avatar made by P!XLE. Your real face is never shown to fans.</div>
-</div></section>
-
-<section id="how"><div class="wrap">
-<h2>How to apply</h2>
-<ol class="how">
-<li>Record a dance video of 30 seconds to 2 minutes. Any K-pop song is fine.</li>
-<li>Make sure your <b>full body</b> is in the video, from head to feet, in a bright room.</li>
-<li><b>Your face does not need to show.</b> You can wear a mask or turn it away. We only need your movement.</li>
-<li>Upload the video to YouTube as <b>Unlisted</b>, or to Google Drive with "Anyone with the link" access.</li>
-<li>Fill in the form below and paste your video link.</li>
-</ol>
-</div></section>
-
-<section id="terms"><div class="wrap">
-<h2>Terms and conditions</h2>
-<div class="terms"><ol>
-<li><b>Age:</b> You must be 12 to 18 years old to apply.</li>
-<li><b>Parent or guardian:</b> Because all applicants are under 18 or just 18, a parent or guardian must agree before you apply.</li>
-<li><b>VTuber debut:</b> P!XLE idols perform as virtual avatars. Your real face will not be shown to the public.</li>
-<li><b>Your safety:</b> Never send your home address, school name, phone number or passwords. Use a nickname or stage name.</li>
-<li><b>Your own video:</b> The dance video must be of you, and filmed by you or your family.</li>
-<li><b>Privacy:</b> Your application is only seen by the P!XLE audition team and is not shared with anyone else.</li>
-<li><b>Results:</b> We will reply to the contact email you give us. Not every applicant will be chosen, and P!XLE's decision is final.</li>
-<li><b>Behaviour:</b> Applicants who are rude, unkind or dishonest will be removed.</li>
-<li><b>Changes:</b> P!XLE may update these terms at any time.</li>
-</ol></div>
-</div></section>
-
-<section id="apply"><div class="wrap">
-<h2>Application form</h2>
-<p class="sub">All fields marked * are required.</p>
-<form id="form">
-<div class="two">
-<label class="f">Stage name or nickname *<small>Not your full real name</small><input name="stage_name" required maxlength="30"></label>
-<label class="f">Age *<select name="age" required><option value="">Choose</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option></select></label>
-</div>
-<div class="two">
-<label class="f">Label *<select name="label" required><option value="">Choose</option><option>Zalpha Pop</option><option>New Gen</option><option>Cutie</option></select></label>
-<label class="f">Position you want *<select name="position" required><option value="">Choose</option><option>Main Dancer</option><option>Lead Dancer</option><option>Vocal</option><option>Rapper</option><option>All-rounder</option></select></label>
-</div>
-<div class="two">
-<label class="f">Country *<input name="country" required maxlength="40"></label>
-<label class="f">Contact email *<small>A parent's email is best</small><input type="email" name="email" required></label>
-</div>
-<label class="f">Dance video link *<small>YouTube (Unlisted) or Google Drive link</small><input type="url" name="dance_video" required placeholder="https://"></label>
-<label class="f">Song you danced to<input name="song" maxlength="80"></label>
-<label class="f">Tell us about yourself<small>Why do you want to join P!XLE? (No address or school name)</small><textarea name="about" maxlength="600"></textarea></label>
-<label class="chk"><input type="checkbox" name="age_confirm" value="Yes" required> I am 12 to 18 years old. *</label>
-<label class="chk"><input type="checkbox" name="parent_permission" value="Yes" required> My parent or guardian knows about this application and says it is OK. *</label>
-<label class="chk"><input type="checkbox" name="terms" value="Agreed" required> I have read and agree to the P!XLE terms and conditions. *</label>
-<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-<div id="msg" role="status"></div>
-<button class="btn" type="submit" id="send">Submit application</button>
-</form>
-</div></section>
-
-<footer>© 2027 P!XLE Entertainment · Zalpha Pop · New Gen · Cutie</footer>
-
-<script>
-{
-const form=document.getElementById('form'),msg=document.getElementById('msg'),btn=document.getElementById('send');
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  btn.disabled=true;btn.textContent='Sending...';msg.className='';
-  const data=new FormData(form);
-  data.append('_subject','New P!XLE audition: '+data.get('stage_name')+' ('+data.get('label')+')');
-  try{
-    const r=await fetch('https://formspree.io/f/xzegavrw',{method:'POST',body:data,headers:{Accept:'application/json'}});
-    if(r.ok){form.reset();msg.className='ok';msg.textContent='Thank you! Your application was sent to P!XLE. We will contact you by email if you are chosen.'}
-    else{msg.className='err';msg.textContent='Something went wrong. Please check your answers and try again.'}
-  }catch(err){msg.className='err';msg.textContent='Could not send. Please check your internet and try again.'}
-  btn.disabled=false;btn.textContent='Submit application';
-});
-}
-</script>
-</body>
-</html>
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor
